@@ -6,6 +6,8 @@
 
 “已实现”表示代码已落地；“验证通过”仅指注明范围的离线检查。当前工作区含未提交改动，本轮整理没有部署软件、启动设备或重新执行整套业务测试。
 
+文中的本地日志、备份和运行配置路径均以当时的仓库根目录为起点。
+
 ## 一、界面与功能组织：已实现项的前后对比
 
 | 项目 | 修改前 | 当前实现 | 效果与边界 |
@@ -29,7 +31,7 @@
 | 遥操作 | Omega.7 主手、夹爪 |
 | 视觉 | PICO、三路相机 |
 
-源码入口：[全局样式](/D:/E2EAPP_MicroMani/frontend/src/index.css)、[轻量 UI](/D:/E2EAPP_MicroMani/frontend/src/components/ui.tsx)、[设置壳层](/D:/E2EAPP_MicroMani/frontend/src/views/SettingsView.tsx)、[导航](/D:/E2EAPP_MicroMani/frontend/src/components/AppLayout.tsx)、[录制派生](/D:/E2EAPP_MicroMani/frontend/src/recordDisplay.ts)、[PreCheck](/D:/E2EAPP_MicroMani/frontend/src/components/record/PreCheckModal.tsx)。
+源码入口：[全局样式](../../../frontend/src/index.css)、[轻量 UI](../../../frontend/src/components/ui.tsx)、[设置壳层](../../../frontend/src/views/SettingsView.tsx)、[导航](../../../frontend/src/components/AppLayout.tsx)、[录制派生](../../../frontend/src/recordDisplay.ts)、[PreCheck](../../../frontend/src/components/record/PreCheckModal.tsx)。
 
 ## 二、轻量化与订阅优化：实际改善在哪里
 
@@ -42,7 +44,7 @@
 | 隐藏页面 | 可见/隐藏页面使用相同显示提交节奏 | 可见显示提交间隔 66 ms，隐藏时 400 ms，可见后立即冲刷待提交帧；紧急帧可立即提交 | 减少隐藏页面显示工作；这是 UI 提交策略，不是 HAL 控制或安全挑战的降频，也不是浏览器调度时限保证 |
 | 切片完整性 | `camerasEqual` 漏比较时钟偏差，优化后可能不更新告警 | 补齐 `timestampSkewMs`、标签、backend 等页面实际使用字段 | 修复“减少重渲染却冻结告警”的回归；相机偏差变化能更新预览提示 |
 
-2026-09-11 已保存的生产构建统计来自 [frontend-build.log](/D:/E2EAPP_MicroMani/output/resilience-20260911/frontend-build.log)，单位为构建工具报告的十进制 kB；此表保留该阶段快照，不代表后续每次构建的大小：
+2026-09-11 已保存的生产构建统计来自 `output/resilience-20260911/frontend-build.log`，单位为构建工具报告的十进制 kB；此表保留该阶段快照，不代表后续每次构建的大小：
 
 | 产物 | 未压缩 | gzip |
 | --- | ---: | ---: |
@@ -55,7 +57,7 @@
 
 原文的约 63 KB 壳层、约 370 KB JS 总量不是最终版本数值，已替换。早期约 2.4 MB、Ant Design 约 1.05 MB、ECharts 约 1.13 MB 缺少本次可追溯的同条件原始构建产物，不再据此计算降幅。源码可以确认依赖移除和按路由分包，但不能从包体直接推导 CPU、内存或真机响应提升。
 
-源码入口：[App 路由](/D:/E2EAPP_MicroMani/frontend/src/App.tsx)、[Canvas 图表](/D:/E2EAPP_MicroMani/frontend/src/components/Charts.tsx)、[切片订阅](/D:/E2EAPP_MicroMani/frontend/src/stores/frameSelectors.ts)、[遥测状态](/D:/E2EAPP_MicroMani/frontend/src/stores/telemetry.ts)、[依赖清单](/D:/E2EAPP_MicroMani/frontend/package.json)。
+源码入口：[App 路由](../../../frontend/src/App.tsx)、[Canvas 图表](../../../frontend/src/components/Charts.tsx)、[切片订阅](../../../frontend/src/stores/frameSelectors.ts)、[遥测状态](../../../frontend/src/stores/telemetry.ts)、[依赖清单](../../../frontend/package.json)。
 
 ## 三、布局与缩放修复
 
@@ -67,7 +69,7 @@
 | 同类表单 | 范围输入、手动控制、软限位等固定宽度或最小内容宽度可能撑开卡片 | 修正相关宽度、`min-width` 和 `minmax(0, …)` 约束，避免把容器扩大来容纳控件 |
 | 数据集回放 | 中等宽度的三路视频布局受最小列宽影响，出现溢出 | 调整视频列宽和断点布局；有真实结构的离线数据夹具覆盖 760、800、900、1024px |
 
-布局阶段的 [修复前记录](/D:/E2EAPP_MicroMani/output/layout-20260911/before.json) 与 [修复后记录](/D:/E2EAPP_MicroMani/output/layout-20260911/final.json) 覆盖 390、800、1024、1201、1440、1920、2560px，共 77 个页面/分区组合：记录中的输入框及主体横向溢出为 0，急停入口均在可见范围。数据集有数据场景另见 [回放布局记录](/D:/E2EAPP_MicroMani/output/layout-20260911/dataset-final.json)。
+布局阶段的 修复前记录（`output/layout-20260911/before.json`） 与 修复后记录（`output/layout-20260911/final.json`） 覆盖 390、800、1024、1201、1440、1920、2560px，共 77 个页面/分区组合：记录中的输入框及主体横向溢出为 0，急停入口均在可见范围。数据集有数据场景另见 回放布局记录（`output/layout-20260911/dataset-final.json`）。
 
 这次布局记录同时暴露 Model/FineTune 的 14 个未捕获网络拒绝，不能写成当时“浏览器零错误”；这部分随后修复，见第六节的页面异步结果。
 
@@ -89,7 +91,7 @@
 
 运动确认仍依赖“请求后收到匹配遥测”，没有新增控制卡逐命令采样确认，不能据此证明采样与该命令的严格因果关系。
 
-源码入口：[运动命令状态机](/D:/E2EAPP_MicroMani/frontend/src/stores/motionCommands.ts)、[使能 hook](/D:/E2EAPP_MicroMani/frontend/src/hooks/useMotionEnable.ts)、[夹爪派生](/D:/E2EAPP_MicroMani/frontend/src/gripperDisplay.ts)、[存储卡](/D:/E2EAPP_MicroMani/frontend/src/views/settings/StorageCard.tsx)、[初轮修复证据](/D:/E2EAPP_MicroMani/output/fix-20260911/FIXES.md)。
+源码入口：[运动命令状态机](../../../frontend/src/stores/motionCommands.ts)、[使能 hook](../../../frontend/src/hooks/useMotionEnable.ts)、[夹爪派生](../../../frontend/src/gripperDisplay.ts)、[存储卡](../../../frontend/src/views/settings/StorageCard.tsx)、初轮修复证据（`output/fix-20260911/FIXES.md`）。
 
 ## 五、急停优先与跨层控制安全
 
@@ -109,7 +111,7 @@
 
 没有修改既有物理阈值、软限位范围、轴序、脉冲单位或操作者/硬件左右转换。软件取消仅阻止尚未发送的后续步骤，不能承诺撤回已经进入设备 SDK 或控制器的动作。
 
-源码入口：[前端门槛](/D:/E2EAPP_MicroMani/frontend/src/utils/controlSafety.ts)、[API 边界](/D:/E2EAPP_MicroMani/frontend/src/api/index.ts)、[后端停止代际](/D:/E2EAPP_MicroMani/backend/core/motion_safety.py)、[命令服务](/D:/E2EAPP_MicroMani/backend/services/command_service.py)、[DDS 策略](/D:/E2EAPP_MicroMani/backend/hal_client/protocol.py)、[HAL 原子急停](/D:/E2EAPP_MicroMani/hal/include/EmergencyStopState.h)、[急停与 Tare 审查](/D:/E2EAPP_MicroMani/output/safety-20260911/SAFETY_REVIEW.md)。
+源码入口：[前端门槛](../../../frontend/src/utils/controlSafety.ts)、[API 边界](../../../frontend/src/api/index.ts)、[后端停止代际](../../../backend/core/motion_safety.py)、[命令服务](../../../backend/services/command_service.py)、[DDS 策略](../../../backend/hal_client/protocol.py)、[HAL 原子急停](../../../hal/include/EmergencyStopState.h)、急停与 Tare 审查（`output/safety-20260911/SAFETY_REVIEW.md`）。
 
 ## 六、系统耦合与稳定性排查：故障如何被限制
 
@@ -130,9 +132,9 @@
 | HAL 停止与析构顺序 | 一步停止抛错跳过其余动作；发布器先于仍使用它的线程销毁 | 先原子撤销权限，再分别尝试各停止动作；DDS 接收延后到装配完成，正常退出/异常展开共用清理顺序 | 某个 SDK 永久不返回时，后续执行或 join 仍可能等待；异常隔离不等于阻塞隔离 |
 | HAL HTTP 诊断 | 无界 detached 线程导致资源耗尽，创建失败漏连接回收 | 最多 32 个可回收 worker，异常回收 socket/槽位，检查收发超时 | 未进行真实 TCP 负载或吞吐量对照测试；真实运动仍走 DDS |
 
-前端页面的最终隔离浏览器检查：Model/FineTune 两页 × 七种宽度，14 个失败/重试场景通过且 `pageErrors=[]`，见 [页面稳定性报告](/D:/E2EAPP_MicroMani/output/stability-20260911/FRONTEND_COMPONENTS.md)。这与布局阶段记录的 14 个未处理拒绝属于修复前后证据，不能混为同一次运行。
+前端页面的最终隔离浏览器检查：Model/FineTune 两页 × 七种宽度，14 个失败/重试场景通过且 `pageErrors=[]`，见 页面稳定性报告（`output/stability-20260911/FRONTEND_COMPONENTS.md`）。这与布局阶段记录的 14 个未处理拒绝属于修复前后证据，不能混为同一次运行。
 
-源码入口：[遥测输入验证](/D:/E2EAPP_MicroMani/frontend/src/stores/telemetryIngress.ts)、[页面异常边界](/D:/E2EAPP_MicroMani/frontend/src/components/RouteErrorBoundary.tsx)、[模块异常边界](/D:/E2EAPP_MicroMani/frontend/src/components/ModuleErrorBoundary.tsx)、[有界调用](/D:/E2EAPP_MicroMani/backend/hal_client/bounded_lane.py)、[DDS 客户端](/D:/E2EAPP_MicroMani/backend/hal_client/dds_client.py)、[线程异常边界](/D:/E2EAPP_MicroMani/hal/include/WorkerExceptionBoundary.h)、[HAL 生命周期](/D:/E2EAPP_MicroMani/hal/src/HalServer.cpp)。
+源码入口：[遥测输入验证](../../../frontend/src/stores/telemetryIngress.ts)、[页面异常边界](../../../frontend/src/components/RouteErrorBoundary.tsx)、[模块异常边界](../../../frontend/src/components/ModuleErrorBoundary.tsx)、[有界调用](../../../backend/hal_client/bounded_lane.py)、[DDS 客户端](../../../backend/hal_client/dds_client.py)、[线程异常边界](../../../hal/include/WorkerExceptionBoundary.h)、[HAL 生命周期](../../../hal/src/HalServer.cpp)。
 
 ## 七、现有架构内新增的失联保护
 
@@ -152,7 +154,7 @@
 
 协议复用现有 WS 与 DDS 通道，增加 `safety_challenge`、`safety_heartbeat`、`control_lease` 消息及 `control.lease` 命令；本阶段未改 DDS IDL。前端、后端、HAL 必须配套更新，缺失新协议时拒绝运动，不静默绕过保护。本次没有替换现场运行二进制。
 
-源码与设计入口：[前端租约](/D:/E2EAPP_MicroMani/frontend/src/stores/controlLease.ts)、[后端监控](/D:/E2EAPP_MicroMani/backend/services/control_watchdog.py)、[HAL 租约状态](/D:/E2EAPP_MicroMani/hal/include/ControlLeaseState.h)、[HAL 守护线程](/D:/E2EAPP_MicroMani/hal/include/ControlLeaseGuardian.h)、[完整设计与验证](/D:/E2EAPP_MicroMani/output/resilience-20260911/DESIGN_AND_VALIDATION.md)。
+源码与设计入口：[前端租约](../../../frontend/src/stores/controlLease.ts)、[后端监控](../../../backend/services/control_watchdog.py)、[HAL 租约状态](../../../hal/include/ControlLeaseState.h)、[HAL 守护线程](../../../hal/include/ControlLeaseGuardian.h)、完整设计与验证（`output/resilience-20260911/DESIGN_AND_VALIDATION.md`）。
 
 ## 八、2026-09-11 验证记录与证据口径
 
@@ -160,17 +162,17 @@
 
 | 验证范围 | 最后已保存结果 | 证据与限制 |
 | --- | --- | --- |
-| 前端全套 | **341/341，通过；0 失败、0 跳过** | [测试 JSON](/D:/E2EAPP_MicroMani/output/resilience-20260911/frontend-tests.json)；已覆盖新增租约及拒绝路径 |
-| App 专项 | **82/82 通过**，并已进入最终全套 | [单独复跑](/D:/E2EAPP_MicroMani/output/resilience-20260911/app-rerun.json)；原文约 21 项遗留失败已过时，不保留为当前问题 |
-| 前端类型、构建及 lint | typecheck、生产 build、相关改动文件定向 ESLint 通过 | [构建日志](/D:/E2EAPP_MicroMani/output/resilience-20260911/frontend-build.log)；未声称全仓 lint 通过，早期设置域既有规则问题见历史报告 |
-| 布局 | 七种宽度、77 个组合，记录中的输入框/主体无横向溢出；数据集有数据场景另四种宽度 | [布局结果](/D:/E2EAPP_MicroMani/output/layout-20260911/final.json)、[数据集结果](/D:/E2EAPP_MicroMani/output/layout-20260911/dataset-final.json)；布局阶段网络异常随后另行修复 |
-| 浏览器主线程故障 | CDP 暂停 2.8 秒、renderer 崩溃、未处理 Promise 拒绝三场景，故障后均无新增有效心跳 | [故障记录](/D:/E2EAPP_MicroMani/output/resilience-20260911/browser-main-thread.json)、[前端报告](/D:/E2EAPP_MicroMani/output/resilience-20260911/FRONTEND.md)；使用 Node 协议替身，非实际后端/HAL 停机时间 |
-| 后端最终定向组合 | **65/65**；既有 WS/急停/ACK/关闭路由 **9/9** | [准确命令及结果](/D:/E2EAPP_MicroMani/output/stability-20260911/CONTROL_LEASE.md)；真实应用路由 + Socket/HAL 替身覆盖 WS→租约→ACK→断连急停，不是完整后端集合 |
-| HAL 离线行为 | ForceCore 11 组、EmergencyStop 9、ThreadStability 6、WorkerResilience 14、ControlLease 9，五个程序均通过 | [HAL 报告](/D:/E2EAPP_MicroMani/output/resilience-20260911/HAL.md)；完成离线编译、链接、运行，关闭 vendor/DDS 宏；200 次 stop/ACK 竞态包含在对应程序中 |
-| HAL 源码契约 | **113/113 通过** | [日志](/D:/E2EAPP_MicroMani/output/resilience-20260911/hal-source-contracts.log)；源码契约不替代 SDK 编译 |
-| 真实 vendor 宏 | **11 个 C++ 源文件仅编译通过** | [编译日志](/D:/E2EAPP_MicroMani/output/resilience-20260911/hal-vendor-compile/compile-vendor.log)；最新 HalServer 另补编译，无完整服务链接或实机运行 |
+| 前端全套 | **341/341，通过；0 失败、0 跳过** | 测试 JSON（`output/resilience-20260911/frontend-tests.json`）；已覆盖新增租约及拒绝路径 |
+| App 专项 | **82/82 通过**，并已进入最终全套 | 单独复跑（`output/resilience-20260911/app-rerun.json`）；原文约 21 项遗留失败已过时，不保留为当前问题 |
+| 前端类型、构建及 lint | typecheck、生产 build、相关改动文件定向 ESLint 通过 | 构建日志（`output/resilience-20260911/frontend-build.log`）；未声称全仓 lint 通过，早期设置域既有规则问题见历史报告 |
+| 布局 | 七种宽度、77 个组合，记录中的输入框/主体无横向溢出；数据集有数据场景另四种宽度 | 布局结果（`output/layout-20260911/final.json`）、数据集结果（`output/layout-20260911/dataset-final.json`）；布局阶段网络异常随后另行修复 |
+| 浏览器主线程故障 | CDP 暂停 2.8 秒、renderer 崩溃、未处理 Promise 拒绝三场景，故障后均无新增有效心跳 | 故障记录（`output/resilience-20260911/browser-main-thread.json`）、前端报告（`output/resilience-20260911/FRONTEND.md`）；使用 Node 协议替身，非实际后端/HAL 停机时间 |
+| 后端最终定向组合 | **65/65**；既有 WS/急停/ACK/关闭路由 **9/9** | 准确命令及结果（`output/stability-20260911/CONTROL_LEASE.md`）；真实应用路由 + Socket/HAL 替身覆盖 WS→租约→ACK→断连急停，不是完整后端集合 |
+| HAL 离线行为 | ForceCore 11 组、EmergencyStop 9、ThreadStability 6、WorkerResilience 14、ControlLease 9，五个程序均通过 | HAL 报告（`output/resilience-20260911/HAL.md`）；完成离线编译、链接、运行，关闭 vendor/DDS 宏；200 次 stop/ACK 竞态包含在对应程序中 |
+| HAL 源码契约 | **113/113 通过** | 日志（`output/resilience-20260911/hal-source-contracts.log`）；源码契约不替代 SDK 编译 |
+| 真实 vendor 宏 | **11 个 C++ 源文件仅编译通过** | 编译日志（`output/resilience-20260911/hal-vendor-compile/compile-vendor.log`）；最新 HalServer 另补编译，无完整服务链接或实机运行 |
 
-历史后端 179 项、202 项、12/6 项及最终 65/9 项包含重叠用例，不累计。历史完整 `test_app.py` 曾为 157 过、4 跳过、5 项缺 DDS binding 的环境失败，后续只重跑相关组合，不能记为已全套通过。详见 [后端验证范围](/D:/E2EAPP_MicroMani/output/safety-20260911/BACKEND_VALIDATION.md)。
+历史后端 179 项、202 项、12/6 项及最终 65/9 项包含重叠用例，不累计。历史完整 `test_app.py` 曾为 157 过、4 跳过、5 项缺 DDS binding 的环境失败，后续只重跑相关组合，不能记为已全套通过。详见 后端验证范围（`output/safety-20260911/BACKEND_VALIDATION.md`）。
 
 ## 九、尚存边界与未验证内容
 
@@ -196,7 +198,7 @@
 
 ## 十一、2026-09-14：控制恢复与审查整改
 
-本轮依据附件审查逐项核实当前源码，已完成下列修复与调整。附件中的建议仅作为审查材料；未确认的问题、已移除的逻辑和有意保留的保护措施不计为新增修复。详细设计、源码入口及验证范围见 [控制恢复与审查整改](/D:/E2EAPP_MicroMani/docs/CONTROL_RECOVERY_2026-09-14.md)。
+本轮依据附件审查逐项核实当前源码，已完成下列修复与调整。附件中的建议仅作为审查材料；未确认的问题、已移除的逻辑和有意保留的保护措施不计为新增修复。详细设计、源码入口及验证范围见 [控制恢复与审查整改](../CONTROL_RECOVERY_2026-09-14.md)。
 
 | 范围 | 已确认的问题 | 本轮修改与当前行为 |
 | --- | --- | --- |
@@ -225,7 +227,7 @@
 | 验证范围 | 结果 | 范围与证据 |
 | --- | --- | --- |
 | 后端相关回归 | **223 项通过**，40 条现有 FastAPI 生命周期弃用警告 | 七个文件：`test_review_remediation`、`test_control_watchdog`、`test_control_stop_races`、`test_dds_blocking_isolation`、`test_dataset_recorder`、`test_teleop_mapping`、`test_hal_dds_client`；覆盖租约恢复、HTTP 所有权、资源冲突、停止竞态、数值拒绝、原点确认、录制保留与 DDS 隔离，不代表后端全套通过 |
-| 前端全量回归 | **349/349 通过，0 失败、0 跳过** | `npm --prefix frontend test -- --maxWorkers=4`；[本轮测试 JSON](/D:/E2EAPP_MicroMani/frontend/output/review-remediation-all-tests.json)。此结果更新第八节历史 341 项记录，不与历史数量累加 |
+| 前端全量回归 | **349/349 通过，0 失败、0 跳过** | `npm --prefix frontend test -- --maxWorkers=4`；本轮测试 JSON（`frontend/output/review-remediation-all-tests.json`）。此结果更新第八节历史 341 项记录，不与历史数量累加 |
 | 前端静态检查 | typecheck、相关修改文件 ESLint 通过 | 不等于全仓 lint 通过；本轮没有重新执行生产 build，第十节的构建结果属于上一轮修改 |
 | 测试夹具调整 | 懒加载页面等待上限 10 秒；模拟 DDS 丢应答用例发布窗口 100 ms | 避免并行懒加载/原生线程调度延迟造成误判；未放宽生产租约时限 |
 
@@ -244,7 +246,7 @@
 | 启动器 | `start-hal.ps1` 无来源配置时默认 NI-DAQ | 默认改为 HKVL；配置文件中的显式来源仍可覆盖脚本默认值，现有 HKVL PnP 身份解析逻辑保留 |
 | HAL 原生默认 | `ForceRuntimeConfig.source` 默认 `nidaq` | 改为 `hkvl_serial`，JSON 显式指定 `nidaq` 时仍可选择备用路径；未改动端口绑定、轴方向、阈值或保护逻辑 |
 
-源码入口：[前端默认配置](/D:/E2EAPP_MicroMani/frontend/src/data.ts)、[初始遥测与配置归一化](/D:/E2EAPP_MicroMani/frontend/src/stores/telemetry.ts)、[力传感器设置卡](/D:/E2EAPP_MicroMani/frontend/src/views/settings/ForceSensorCard.tsx)、[后端默认配置](/D:/E2EAPP_MicroMani/backend/core/defaults.py)、[力配置校验与 HAL 参数](/D:/E2EAPP_MicroMani/backend/core/force_config.py)、[启动脚本](/D:/E2EAPP_MicroMani/scripts/start-hal.ps1)、[HAL 默认值](/D:/E2EAPP_MicroMani/hal/include/ForceControlRuntime.h)、[本机当前配置](/D:/E2EAPP_MicroMani/backend/runtime/config.json)。
+源码入口：[前端默认配置](../../../frontend/src/data.ts)、[初始遥测与配置归一化](../../../frontend/src/stores/telemetry.ts)、[力传感器设置卡](../../../frontend/src/views/settings/ForceSensorCard.tsx)、[后端默认配置](../../../backend/core/defaults.py)、[力配置校验与 HAL 参数](../../../backend/core/force_config.py)、[启动脚本](../../../scripts/start-hal.ps1)、[HAL 默认值](../../../hal/include/ForceControlRuntime.h)、本机当前配置（`backend/runtime/config.json`）。
 
 本轮新增或调整的回归覆盖：默认 HKVL 界面、主备双向切换、切换设置 Tab 后保留选择、操作者侧与硬件侧字段对应、显式 NI-DAQ 配置保存与重载、缺少 source 的旧配置采用 HKVL、HKVL 状态缺失时不自动启动 NI-DAQ 采样，以及 HAL JSON 对默认来源的覆盖。原有 NI-DAQ 专用测试已明确选择 `nidaq`，继续验证备用路径。
 
@@ -257,7 +259,7 @@
 | 录制力采样与元数据 | `backend/.venv/Scripts/python.exe -m pytest backend/tests/test_dataset_recorder.py -k 'force or hkvl' -q` | **3 项通过，73 项未选中** |
 | 启动脚本契约 | `backend/.venv/Scripts/python.exe -m pytest backend/tests/test_stack_scripts.py -q` | **32 项通过**；与上两行合计 **80 项**后端及脚本测试 |
 | PowerShell 配置分支 | 语法解析，以及仅执行配置片段验证无配置、缺 source、显式 HKVL、显式 NI-DAQ 四种情形 | 通过；未执行 PnP 查询、串口或启停逻辑 |
-| HAL 力控离线测试 | MSVC 在独立输出目录编译并运行 `ForceCoreTests` | 通过；见 [编译日志](/D:/E2EAPP_MicroMani/output/hkvl-default-20260917-ae185158/build.log)、[测试日志](/D:/E2EAPP_MicroMani/output/hkvl-default-20260917-ae185158/test.log) |
+| HAL 力控离线测试 | MSVC 在独立输出目录编译并运行 `ForceCoreTests` | 通过；见 编译日志（`output/hkvl-default-20260917-ae185158/build.log`）、测试日志（`output/hkvl-default-20260917-ae185158/test.log`） |
 | 前端类型与生产产物 | `npm --prefix frontend run build`，包含 `npm run typecheck` | 类型检查与生产构建通过 |
 | 本机保存配置 | 对保存的 JSON 执行力配置校验、`AppConfig` 校验及 HAL payload 检查 | HKVL 已选中；NI-DAQ 通道及标定路径仍保留 |
 
@@ -293,23 +295,23 @@ HAL 本轮只迁入版本与实际能力上报，**未迁入双阶段 Tare、校
 
 | 范围 | 结果 | 证据和边界 |
 | --- | --- | --- |
-| 数据契约、录制、策略、归一化、单位 | **105 passed、1 skipped** | [日志](/D:/E2EAPP_MicroMani/output/remote-integration-20260918-092932/recording-contract-tests.log)。跳过项需要未安装的 `pyarrow`；native 写入/续录使用替身，未安装真实 `lerobot` |
-| Policy API、本地停止竞态、默认与力配置 | **59 passed** | [日志](/D:/E2EAPP_MicroMani/output/remote-integration-20260918-092932/api-and-preserved-safety-tests.log)。包括缺契约拒绝、真实 mock 控制租约、目标硬件侧及保持位置零增量 |
-| 相机识别、配置保存、曝光、格式 | **31 passed** | [日志](/D:/E2EAPP_MicroMani/output/remote-integration-20260918-092932/camera-pytest.log)。包括显式身份保存重载、临时预览回收、录制启动/收尾拒绝；相机和系统调用均使用替身 |
+| 数据契约、录制、策略、归一化、单位 | **105 passed、1 skipped** | 日志（`output/remote-integration-20260918-092932/recording-contract-tests.log`）。跳过项需要未安装的 `pyarrow`；native 写入/续录使用替身，未安装真实 `lerobot` |
+| Policy API、本地停止竞态、默认与力配置 | **59 passed** | 日志（`output/remote-integration-20260918-092932/api-and-preserved-safety-tests.log`）。包括缺契约拒绝、真实 mock 控制租约、目标硬件侧及保持位置零增量 |
+| 相机识别、配置保存、曝光、格式 | **31 passed** | 日志（`output/remote-integration-20260918-092932/camera-pytest.log`）。包括显式身份保存重载、临时预览回收、录制启动/收尾拒绝；相机和系统调用均使用替身 |
 | HAL health 与 DDS Python 客户端 | **24 passed** | `test_hal_health_capabilities.py`、`test_hal_dds_client.py`；覆盖旧字段兼容及能力传递，没有真实 DDS 连接 |
-| 前端相机组件与视觉页整合 | **3 文件、10 passed** | [日志](/D:/E2EAPP_MicroMani/output/remote-integration-20260918-092932/camera-vitest.log)。保存只同步已落盘状态，不发送第二次整配置 PUT |
-| 前端设置与 API 生命周期 | **3 文件、18 passed** | [日志](/D:/E2EAPP_MicroMani/output/remote-integration-20260918-092932/frontend-settings-lifecycle-tests.log)。保留设置切换、关闭释放及控制请求行为 |
-| 前端静态检查和产物 | typecheck、生产 build、相机新增文件定向 ESLint 通过 | [构建日志](/D:/E2EAPP_MicroMani/output/remote-integration-20260918-092932/frontend-build.log)，非全仓 lint |
-| HAL health 离线程序 | 编译和运行通过 | [编译](/D:/E2EAPP_MicroMani/output/remote-integration-20260918-092932/hal-health-build/build.log)、[测试](/D:/E2EAPP_MicroMani/output/remote-integration-20260918-092932/hal-health-build/test.log)；DDS/vendor 均关闭，未启动 HAL |
+| 前端相机组件与视觉页整合 | **3 文件、10 passed** | 日志（`output/remote-integration-20260918-092932/camera-vitest.log`）。保存只同步已落盘状态，不发送第二次整配置 PUT |
+| 前端设置与 API 生命周期 | **3 文件、18 passed** | 日志（`output/remote-integration-20260918-092932/frontend-settings-lifecycle-tests.log`）。保留设置切换、关闭释放及控制请求行为 |
+| 前端静态检查和产物 | typecheck、生产 build、相机新增文件定向 ESLint 通过 | 构建日志（`output/remote-integration-20260918-092932/frontend-build.log`），非全仓 lint |
+| HAL health 离线程序 | 编译和运行通过 | 编译（`output/remote-integration-20260918-092932/hal-health-build/build.log`）、测试（`output/remote-integration-20260918-092932/hal-health-build/test.log`）；DDS/vendor 均关闭，未启动 HAL |
 | Windows 相机属性助手 | C# 仅编译通过 | 未执行 COM 枚举、绑定或设备属性写入，不能证明现场驱动支持该属性 |
-| HAL 两个目标隔离构建 | core 与 `JodellGripperWorker` 通过；**`HalServer` 未通过** | VS2022 Professional，DDS/vendor 均关闭。原有 DDS OFF 分支仍无条件包含缺失的 `fastcdr/Cdr.h`；相关源码与备份一致，本轮没有扩修。见 [HalServer 日志](/D:/E2EAPP_MicroMani/output/remote-integration-20260918-092932/hal-skeleton-build/build.log)、[Worker 日志](/D:/E2EAPP_MicroMani/output/remote-integration-20260918-092932/hal-skeleton-build/worker-build.log) |
+| HAL 两个目标隔离构建 | core 与 `JodellGripperWorker` 通过；**`HalServer` 未通过** | VS2022 Professional，DDS/vendor 均关闭。原有 DDS OFF 分支仍无条件包含缺失的 `fastcdr/Cdr.h`；相关源码与备份一致，本轮没有扩修。见 HalServer 日志（`output/remote-integration-20260918-092932/hal-skeleton-build/build.log`）、Worker 日志（`output/remote-integration-20260918-092932/hal-skeleton-build/worker-build.log`） |
 
 本机没有完成正式 HAL 配套构建或部署。上述 Worker 仅为关闭 DDS/vendor 的隔离产物，未运行，不能代替现场程序；部署时仍需在具备完整 SDK 的环境从同一源码构建两个正式 EXE。没有启动服务、连接真实相机/串口、进行运动或真实数据录制。
 
 ### 备份与撤回依据
 
-操作前已保存包含原有未提交源码、文档、本机 runtime 配置和本总结的 [备份 ZIP](/D:/E2EAPP_MicroMani/output/remote-integration-20260918-092932/before-integration.zip)，共 378 个文件；[原始哈希清单](/D:/E2EAPP_MicroMani/output/remote-integration-20260918-092932/before-manifest.json) 用于确认原值。备份不包含数据集、依赖、SDK 或运行二进制。
+操作前已保存包含原有未提交源码、文档、本机 runtime 配置和本总结的 备份 ZIP（`output/remote-integration-20260918-092932/before-integration.zip`），共 378 个文件；原始哈希清单（`output/remote-integration-20260918-092932/before-manifest.json`） 用于确认原值。备份不包含数据集、依赖、SDK 或运行二进制。
 
-本轮独立差异见 [integration.patch](/D:/E2EAPP_MicroMani/output/remote-integration-20260918-092932/integration.patch)，逐文件前后哈希见 [integration-manifest.json](/D:/E2EAPP_MicroMani/output/remote-integration-20260918-092932/integration-manifest.json)。撤回时按该清单恢复本轮修改文件，并核对后处理本轮新增文件，保留整合前已有的用户修改。若之后又改过同一文件，应逐项合并撤回；不能对整个工作区执行 `git reset --hard`。前端撤回后需重新 build；代码撤回不会自动迁移或删除新契约数据。
+本轮独立差异见 `output/remote-integration-20260918-092932/integration.patch`，逐文件前后哈希见 `output/remote-integration-20260918-092932/integration-manifest.json`。撤回时按该清单恢复本轮修改文件，并核对后处理本轮新增文件，保留整合前已有的用户修改。若之后又改过同一文件，应逐项合并撤回；不能对整个工作区执行 `git reset --hard`。前端撤回后需重新 build；代码撤回不会自动迁移或删除新契约数据。
 
-最终差异为 35 个文件：修改 21 个、新增 14 个、删除 0 个。已核对本机 runtime 配置及 16 个重点保护文件 SHA-256 不变；本轮补丁反向 `--check` 通过（只检查，未撤回），新增行空白和新增文档链接检查通过。本地 HEAD 未变、没有暂存提交内容。见 [最终检查记录](/D:/E2EAPP_MicroMani/output/remote-integration-20260918-092932/final-checks.json)。
+最终差异为 35 个文件：修改 21 个、新增 14 个、删除 0 个。已核对本机 runtime 配置及 16 个重点保护文件 SHA-256 不变；本轮补丁反向 `--check` 通过（只检查，未撤回），新增行空白和新增文档链接检查通过。本地 HEAD 未变、没有暂存提交内容。见 最终检查记录（`output/remote-integration-20260918-092932/final-checks.json`）。

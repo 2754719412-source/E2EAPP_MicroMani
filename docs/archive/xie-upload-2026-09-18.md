@@ -10,7 +10,7 @@
 - 在独立工作树复制、筛选本地文件；原工程、原分支和个人工作目录保留。
 - 本地快照提交包含临时输出及备份，因此没有把该提交接入 `xie` 的祖先历史；这里只移入其筛选后的文件内容。既有远端分支没有改写。
 
-上传包含 backend、frontend、HAL、启动/部署脚本、测试、依赖声明与锁文件、项目文档及协作入口。HAL fixture、IDL、完整后端测试辅助模块、前端启动/视觉检查脚本均保留。`frontend/output/ui-redesign/` 只保留 `DESIGN.md` 和用户指定的 `SESSION_SUMMARY.md` 两份项目文档。
+上传包含 backend、frontend、HAL、启动/部署脚本、测试、依赖声明与锁文件、项目文档及协作入口。HAL fixture、IDL、完整后端测试辅助模块、前端启动/视觉检查脚本均保留。当时的前端界面优化目录收录了[设计说明](ui-redesign/DESIGN.md)和用户指定的[会话总结](ui-redesign/SESSION_SUMMARY.md)。
 
 排除 `output/`、其下的源码调查副本和备份 ZIP、前端临时输出、生成 bundle、9 个一次性源码重写脚本、`paper/`、`codex-provider-sync` 嵌套仓库，以及 runtime 配置、凭据、依赖目录、SDK、运行二进制和编译中间文件。`.gitignore` 已补齐相应规则。筛选前共 1,621 个 Git 跟踪条目，保留 383 个，排除 1,238 个；新增本说明后本分支包含 384 个文件。
 
@@ -26,7 +26,7 @@
 
 录制和 Policy API 使用 `appstation.dual_arm.operator_sides.v2`，由 backend 在模型与 HAL 边界转换，HAL、原点和标定保持硬件侧语义。录制状态、在线 observation、保持位置 action 和原点归一化遵守一致的 14 维布局与单位。
 
-已识别的 native 旧集缺少或不兼容契约时拒绝续录；新集写入完整 metadata。未自动迁移任何用户数据。legacy 预览/上传等此前审计指出的补漏没有纳入此次功能整合，不能把上传规则中的要求当成所有历史入口已通过验收。具体见[数据契约与部署说明](data-contract-and-deployment.md)。
+已识别的 native 旧集缺少或不兼容契约时拒绝续录；新集写入完整 metadata。未自动迁移任何用户数据。legacy 预览/上传等此前审计指出的补漏没有纳入此次功能整合，不能把上传规则中的要求当成所有历史入口已通过验收。具体见[数据契约与部署说明](../data-contract-and-deployment.md)。
 
 ## 部署配套
 
@@ -68,4 +68,4 @@ python -m pytest backend/tests/test_data_contract.py backend/tests/test_dataset_
 
 真实 HAL、DDS 通信、串口、相机、运动、外部模型程序及长期录制未验证。隔离测试和源码上传不构成实机部署或安全验收。
 
-更早的本机工作记录见[会话总结](../frontend/output/ui-redesign/SESSION_SUMMARY.md)。其中绝对磁盘路径指向本机证据；临时日志与备份按上传规则保留在原电脑，不随源码发布。
+更早的本机工作记录见[会话总结](ui-redesign/SESSION_SUMMARY.md)。其中列出的临时日志与备份按上传规则保留在原电脑。

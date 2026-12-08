@@ -97,7 +97,7 @@ flowchart LR
 | 时间戳 | Unix 时间用于跨界面显示；单调时钟用于间隔、对齐和超时 | [dds_types.py](../backend/hal_client/dds_types.py)、[dataset_recorder.py](../backend/services/dataset_recorder.py) |
 | 测试与真实设备 | `make_hal_client` 选择 test 替身或 real DDS；前端还单独有 mockMode | [app.py](../backend/app.py)、[API](../frontend/src/api/index.ts) |
 | 多入口共享遥操作 | 连接界面与录制有独立来源标识，停止一个来源不必然停止其余来源 | [teleop_mapping.py](../backend/services/teleop_mapping.py) |
-| 当前实现与历史设计 | `docs/superpowers/` 是各次变更的设计/计划；现状以源码及测试为准 | [SOURCE_INDEX.md](SOURCE_INDEX.md) |
+| 当前实现与历史设计 | [历史设计与实施计划](archive/superpowers/) 记录各次变更的背景，现状以源码及测试为准 | [SOURCE_INDEX.md](SOURCE_INDEX.md) |
 
 ## 5. 查找方法和验证命令
 

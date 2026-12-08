@@ -14,7 +14,7 @@
 
 **Files:**
 - Modify: `backend/runtime/config.json:16-19`
-- Reference: `docs/superpowers/specs/2026-07-27-swap-wrist-camera-mapping-design.md`
+- Reference: [Wrist camera mapping design](../specs/2026-07-27-swap-wrist-camera-mapping-design.md)
 
 - [ ] **Step 1: Save a temporary comparison copy and verify the pre-change values**
 

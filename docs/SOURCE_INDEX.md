@@ -264,11 +264,11 @@
 | [mypy.ini](../mypy.ini) | 仓库级 Python 类型检查配置。 |
 | [HKVL 帧样本](../hal/tests/fixtures/hkvl_active_v1_frames.hex) | 力协议测试用十六进制数据，不是可执行代码。 |
 | [frontend/public](../frontend/public)、[frontend/src/assets](../frontend/src/assets) | 图标与图片资源。 |
-| [frontend/output/ui-redesign](../frontend/output/ui-redesign) | 前端界面优化的设计说明与修改记录。 |
+| [docs/archive/ui-redesign](archive/ui-redesign) | 前端界面优化的设计说明与修改记录。 |
 | [.gitignore](../.gitignore)、[frontend/.gitignore](../frontend/.gitignore) | 本地环境、日志、二进制和生成产物的 Git 忽略规则。 |
 | [AGENTS.md](../AGENTS.md)、[CLAUDE.md](../CLAUDE.md) | 项目协作约定与 Claude Code 导入入口。 |
 | [backend/vendor/jodell/README.md](../backend/vendor/jodell/README.md) | Jodell SDK 安装位置说明。 |
-| [docs/superpowers](superpowers) | 历史设计和实施计划，可辅助理解原因；不能代替当前实现。 |
-| [CONTROL_TELEOP_REFERENCE_VERIFIED.md](../CONTROL_TELEOP_REFERENCE_VERIFIED.md) | 控制/遥操作参考核对记录。 |
+| [docs/archive/superpowers](archive/superpowers) | 历史设计和实施计划，可辅助理解原因；不能代替当前实现。 |
+| [CONTROL_TELEOP_REFERENCE_VERIFIED.md](archive/CONTROL_TELEOP_REFERENCE_VERIFIED.md) | 控制/遥操作参考核对记录。 |
 | [docs/dds-bridge.md](dds-bridge.md)、[hal/README.md](../hal/README.md) | DDS 与硬件边界的现有说明，结合源码读取。 |
 | 本地未跟踪目录、虚拟环境、node_modules、vendor 二进制和其他工作树 | 不属于本次自有源码注释范围，原内容保留。 |

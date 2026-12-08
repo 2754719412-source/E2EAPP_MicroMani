@@ -28,7 +28,7 @@ Scope: backend contracts that support the Home dashboard and Settings hardware p
 
 ## Commands
 
-Run from `F:\E2EAPP_MicroMani\backend`:
+Run from the repository’s [backend directory](../../backend/).
 
 ```powershell
 .venv\Scripts\python.exe -m pytest
@@ -36,7 +36,7 @@ Run from `F:\E2EAPP_MicroMani\backend`:
 .venv\Scripts\python.exe -m mypy .
 ```
 
-Run from `F:\E2EAPP_MicroMani\frontend`:
+Run from the repository’s [frontend directory](../../frontend/).
 
 ```powershell
 npm test -- --run

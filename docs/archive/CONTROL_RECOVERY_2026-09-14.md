@@ -12,7 +12,7 @@
 - 页面异常提供显式重新连接/重试入口。未捕获异常继续采用保守撤权策略。
 - 浏览器退出的句柄释放/停栈请求绑定最后控制会话，观察页或旧页面不能释放新控制者的资源。
 
-入口：[watchdog](../backend/services/control_watchdog.py)、[安全门槛](../backend/core/motion_safety.py)、[前端连接](../frontend/src/stores/telemetry.ts)。
+入口：[watchdog](../../backend/services/control_watchdog.py)、[安全门槛](../../backend/core/motion_safety.py)、[前端连接](../../frontend/src/stores/telemetry.ts)。
 
 ## 执行准入与操作协调
 
@@ -24,7 +24,7 @@
 - 当前硬件契约维持每侧六轴。前端取消右侧 Yaw 例外和聚合使能兜底；未引入未经设备核实的“安装轴”配置。
 - PreCheck 人工勾选须已有回原点确认；录制启动和跳过复位还会在服务端重新核对工作原点，避免依赖历史勾选。
 
-入口：[命令服务](../backend/services/command_service.py)、[策略服务](../backend/services/policy_service.py)、[API 装配](../backend/app.py)。
+入口：[命令服务](../../backend/services/command_service.py)、[策略服务](../../backend/services/policy_service.py)、[API 装配](../../backend/app.py)。
 
 ## 超时与执行结果
 

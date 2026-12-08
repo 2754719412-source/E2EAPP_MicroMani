@@ -83,8 +83,8 @@ Expected: all focused tests pass.
 ### Task 3: Update reference documentation
 
 **Files:**
-- Modify: `CONTROL_TELEOP_REFERENCE_VERIFIED.md`
-- Modify: `AppStation_后端开发指南_for_AI_Agent_v1.1.md`
+- Modify: [CONTROL_TELEOP_REFERENCE_VERIFIED.md](../../CONTROL_TELEOP_REFERENCE_VERIFIED.md)
+- Modify: [AppStation_后端开发指南_for_AI_Agent_v1.1.md](../../AppStation_后端开发指南_for_AI_Agent_v1.1.md)
 
 - [ ] **Step 1: Record the distinction**
 

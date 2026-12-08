@@ -29,7 +29,7 @@
 
 ## 2. 先排除重复修改和能力回退
 
-历史 [SESSION_SUMMARY](../frontend/output/ui-redesign/SESSION_SUMMARY.md) 记录了多个阶段的优化，有些“修改前”是更早基线，不代表工控机远端目前仍有同样问题。
+历史 [SESSION_SUMMARY](ui-redesign/SESSION_SUMMARY.md) 记录了多个阶段的优化，有些“修改前”是更早基线，不代表工控机远端目前仍有同样问题。
 
 | 已核实的事实 | 对工控机迁移的影响 |
 | --- | --- |
@@ -101,7 +101,7 @@
 
 ### 4.3 S1：推荐的最小永久补丁
 
-参考本地 [backend/app.py](../backend/app.py) 的 `reconcile_startup_hal_state()`，在工控机同名函数中只移除启动回工作原点的判断及调用分支。
+参考本地 [backend/app.py](../../backend/app.py) 的 `reconcile_startup_hal_state()`，在工控机同名函数中只移除启动回工作原点的判断及调用分支。
 
 必须保留：
 
@@ -128,7 +128,7 @@
 
 ### 4.5 验证与回退
 
-参考 [test_startup_never_moves_with_legacy_home_config](../backend/tests/test_app.py)：用旧配置 `enabled=True`，分别覆盖跳过环境变量未设置、`false`、`true`；三种情况都不得调用 `home_all()`，但旧 teleop 清理仍应调用。
+参考 [test_startup_never_moves_with_legacy_home_config](../../backend/tests/test_app.py)：用旧配置 `enabled=True`，分别覆盖跳过环境变量未设置、`false`、`true`；三种情况都不得调用 `home_all()`，但旧 teleop 清理仍应调用。
 
 这条本地测试还断言旧配置字段被删除。**只做 S1 时，仅移植“启动不发运动”的测试部分，不要照搬字段删除断言。** 测试直接执行目标 startup 协程，使用临时配置和 mock HAL，不进入完整相机/串口生命周期。
 
@@ -140,7 +140,7 @@
 
 ### U1：相机调参滑块列允许收缩
 
-参考 [index.css](../frontend/src/index.css) 的 `.camera-tuning-control-row`。当前远端中间列是 `minmax(180px, 1fr)`，本地是 `minmax(0, 1fr)`；优先只摘取允许中间列收缩这一点。
+参考 [index.css](../../frontend/src/index.css) 的 `.camera-tuning-control-row`。当前远端中间列是 `minmax(180px, 1fr)`，本地是 `minmax(0, 1fr)`；优先只摘取允许中间列收缩这一点。
 
 保留工控机现有 `.ant-slider`、`.ant-input-number` 和事件处理。不要整份替换 CSS，也不要用全局 `overflow-x:hidden` 掩盖仍然存在的控件溢出。
 
@@ -154,7 +154,7 @@
 
 ### U3：顶部模式显示与实际 URL 一致
 
-参考 [AppLayout.tsx](../frontend/src/components/AppLayout.tsx) 的 `workModeRoutes`、`workModeFromLocation` 及 [AppLayout.mode.test.tsx](../frontend/src/components/AppLayout.mode.test.tsx)。
+参考 [AppLayout.tsx](../../frontend/src/components/AppLayout.tsx) 的 `workModeRoutes`、`workModeFromLocation` 及 [AppLayout.mode.test.tsx](../../frontend/src/components/AppLayout.mode.test.tsx)。
 
 只迁入路由派生和导航映射，保留工控机的 AntD `Segmented`：`/record`、`/auto`、`/settings#manual` 对应其模式，其他页面不误高亮。不要复制同文件中的租约、安全展示或整套 Ui 组件。
 
@@ -162,7 +162,7 @@
 
 ### U4：只读列表请求失败与旧响应处理
 
-参考 [ModelView.tsx](../frontend/src/views/ModelView.tsx)、[FineTuneView.tsx](../frontend/src/views/FineTuneView.tsx) 的初始读取与 `requestId`，以及 [TaskPages.lifecycle.test.tsx](../frontend/src/views/TaskPages.lifecycle.test.tsx)。
+参考 [ModelView.tsx](../../frontend/src/views/ModelView.tsx)、[FineTuneView.tsx](../../frontend/src/views/FineTuneView.tsx) 的初始读取与 `requestId`，以及 [TaskPages.lifecycle.test.tsx](../../frontend/src/views/TaskPages.lifecycle.test.tsx)。
 
 首批只处理 GET：捕获失败、显示可重试错误、卸载后忽略回包、阻止旧列表覆盖新列表。真实模式不能用静态“ready”列表伪装读取成功。保留现场组件库和 API 数据结构。
 
@@ -172,7 +172,7 @@
 
 ### U5：显示组件按所需字段订阅
 
-参考 [frameSelectors.ts](../frontend/src/stores/frameSelectors.ts) 的 `useFrameField`、`numberArrayEqual`，以及 [frameSelectors.test.ts](../frontend/src/stores/frameSelectors.test.ts)、[frameSelectors.live.test.tsx](../frontend/src/stores/frameSelectors.live.test.tsx)。
+参考 [frameSelectors.ts](../../frontend/src/stores/frameSelectors.ts) 的 `useFrameField`、`numberArrayEqual`，以及 [frameSelectors.test.ts](../../frontend/src/stores/frameSelectors.test.ts)、[frameSelectors.live.test.tsx](../../frontend/src/stores/frameSelectors.live.test.tsx)。
 
 从单个只读关节/力值显示卡开始，复用工控机现有 Zustand store。不要替换整个 `telemetry.ts`，不改变 WS 接收、丢帧策略、心跳、锁存判定或后端采样频率。
 
@@ -182,11 +182,11 @@
 
 ### U6：少量页面使用懒加载
 
-参考 [App.tsx](../frontend/src/App.tsx) 的 `React.lazy` 和每条路由的 `Suspense`。可以先对 Dataset、Model、FineTune 等页面做按需加载，保留工控机的 ConfigProvider、AntD、ECharts、根连接 effect 和既有构建依赖。
+参考 [App.tsx](../../frontend/src/App.tsx) 的 `React.lazy` 和每条路由的 `Suspense`。可以先对 Dataset、Model、FineTune 等页面做按需加载，保留工控机的 ConfigProvider、AntD、ECharts、根连接 effect 和既有构建依赖。
 
 验收：冷启动未访问的页面分块不提前请求，访问后正确加载，原 URL 刷新可打开；模拟 chunk 404/加载失败时，导航和全局急停入口仍挂载。检查重复进入页面没有新增重复 WS 或控制请求。
 
-本地 [RouteErrorBoundary](../frontend/src/components/RouteErrorBoundary.tsx)、[ModuleErrorBoundary](../frontend/src/components/ModuleErrorBoundary.tsx) 会调用 `revokeControlLease`，不是纯视觉组件，不能直接抄入缺少对应协议的工控机。失败处理要符合工控机当前控制故障策略；无法独立适配时，先保留该路由的原有加载方式。
+本地 [RouteErrorBoundary](../../frontend/src/components/RouteErrorBoundary.tsx)、[ModuleErrorBoundary](../../frontend/src/components/ModuleErrorBoundary.tsx) 会调用 `revokeControlLease`，不是纯视觉组件，不能直接抄入缺少对应协议的工控机。失败处理要符合工控机当前控制故障策略；无法独立适配时，先保留该路由的原有加载方式。
 
 统计同环境实际首屏 JS 传输总量和加载耗时，不只看入口 JS 文件大小。按需分包不能直接证明 CPU、内存或物理控制延迟改善。
 
@@ -194,7 +194,7 @@
 
 工控机参考版本主要是 config/manual 两个 Tab，本地已拆成五个 Tab。五 Tab 重构不能当成小补丁整体复制。
 
-可先独立拆分纯显示区域，再让局部定时器和预览随面板卸载释放。参考 [SettingsView.tsx](../frontend/src/views/SettingsView.tsx)、[ManualControlPanel.tsx](../frontend/src/views/settings/ManualControlPanel.tsx) 及 [SettingsView.regressions.test.tsx](../frontend/src/views/SettingsView.regressions.test.tsx)。
+可先独立拆分纯显示区域，再让局部定时器和预览随面板卸载释放。参考 [SettingsView.tsx](../../frontend/src/views/SettingsView.tsx)、[ManualControlPanel.tsx](../../frontend/src/views/settings/ManualControlPanel.tsx) 及 [SettingsView.regressions.test.tsx](../../frontend/src/views/SettingsView.regressions.test.tsx)。
 
 验收：面板往返 20 次不增加监听器/定时器；离开视觉面板后没有该面板新增的流请求；返回后正常恢复；未保存编辑、选中配置及请求 pending/互斥仍正确。**不能把命令锁放到会卸载的卡片内，导致切 Tab 后重复下发。**
 
@@ -222,7 +222,7 @@
 
 ### 6.2 统一视觉与响应式布局
 
-参考 [index.css](../frontend/src/index.css) 的 `:root`、壳层、卡片、表单及媒体查询。以下数值来自本机固定版本，可用作主题参考，不要求工控机逐字复制全部 CSS。
+参考 [index.css](../../frontend/src/index.css) 的 `:root`、壳层、卡片、表单及媒体查询。以下数值来自本机固定版本，可用作主题参考，不要求工控机逐字复制全部 CSS。
 
 | 范围 | 本机参考 | 工控机迁入要求 |
 | --- | --- | --- |
@@ -249,11 +249,11 @@
 | 模型 `/model` | 模型卡片、运行状态、加载/停止、读取失败提示和重试 | 展示字段以模型 API 为准；不要把本地精度选项或固定导入参数当成完整功能，见 6.7 | 只读外观 V1，异步读取 V2 |
 | 微调 `/fine-tune` | 数据集 ID、基模型和创建任务表单；任务列表显示状态、输出目录及 Cancel | 创建/取消及列表刷新以工控机现有接口为准；延迟回包不覆盖新任务；不能用演示数据掩盖读取失败，也不把请求成功显示为训练完成 | 只读外观 V1，异步读取 V2 |
 
-源码入口：[AppLayout](../frontend/src/components/AppLayout.tsx)、[DashboardView](../frontend/src/views/DashboardView.tsx)、[RecordPage](../frontend/src/views/RecordPage.tsx)、[AutoView](../frontend/src/views/AutoView.tsx)、[DatasetView](../frontend/src/views/DatasetView.tsx)、[ModelView](../frontend/src/views/ModelView.tsx)、[FineTuneView](../frontend/src/views/FineTuneView.tsx)。表中的动作名称是功能核对项，不授权通过实机点击来验证。
+源码入口：[AppLayout](../../frontend/src/components/AppLayout.tsx)、[DashboardView](../../frontend/src/views/DashboardView.tsx)、[RecordPage](../../frontend/src/views/RecordPage.tsx)、[AutoView](../../frontend/src/views/AutoView.tsx)、[DatasetView](../../frontend/src/views/DatasetView.tsx)、[ModelView](../../frontend/src/views/ModelView.tsx)、[FineTuneView](../../frontend/src/views/FineTuneView.tsx)。表中的动作名称是功能核对项，不授权通过实机点击来验证。
 
 ### 6.4 设置页整体分区与功能保留清单
 
-参考 [SettingsView.tsx](../frontend/src/views/SettingsView.tsx) 及 `frontend/src/views/settings/`。本机分区可以移植到现有 AntD Tabs；不需要同时换成自有 Tabs。
+参考 [SettingsView.tsx](../../frontend/src/views/SettingsView.tsx) 及 `frontend/src/views/settings/`。本机分区可以移植到现有 AntD Tabs；不需要同时换成自有 Tabs。
 
 | 分区 | 本机组织方式 | 工控机不能遗漏的能力 |
 | --- | --- | --- |
@@ -278,7 +278,7 @@ hash 路由也要保持：`#manual`、左右运动/力觉/主手入口及 PICO �
 | 重要确认 | 保留前后值对比、取消和确认；长内容可滚动且能访问按钮 | 不因弹窗改版省略覆盖原点、应用快照、删除等现有确认 |
 | 键盘与辅助信息 | 可见焦点、输入标签、图标按钮名称、进度语义、对话框焦点进入/返回 | 这些是验收要求，不代表本机自有控件已完整实现；先保留成熟组件已有行为 |
 
-本机 [ui.tsx](../frontend/src/components/ui.tsx) 具有原生 disabled/loading 处理等实现，但不能仅凭相近 props 名称认为与 AntD 等价。替换时特别检查空数值、min/max/step、下拉选项、键盘 Tabs、Tooltip、Modal 焦点与 Escape、表单提交以及表格/分页行为。
+本机 [ui.tsx](../../frontend/src/components/ui.tsx) 具有原生 disabled/loading 处理等实现，但不能仅凭相近 props 名称认为与 AntD 等价。替换时特别检查空数值、min/max/step、下拉选项、键盘 Tabs、Tooltip、Modal 焦点与 Escape、表单提交以及表格/分页行为。
 
 ### 6.6 整体改版的四个阶段
 
@@ -430,9 +430,9 @@ rg -n "homeOnStartup|APPSTATION_SKIP_STARTUP_HOME|SkipStartupHome|homeBeforeStar
 
 ## 参考文件
 
-- [本机完整修改记录](../frontend/output/ui-redesign/SESSION_SUMMARY.md)
-- [数据契约与部署边界](data-contract-and-deployment.md)
+- [本机完整修改记录](ui-redesign/SESSION_SUMMARY.md)
+- [数据契约与部署边界](../data-contract-and-deployment.md)
 - [控制恢复与跨层保护说明](CONTROL_RECOVERY_2026-09-14.md)
 - [xie 源码上传范围与验证](xie-upload-2026-09-18.md)
-- [后端启动入口](../backend/app.py)、[配置服务](../backend/core/config.py)、[遥操作映射](../backend/services/teleop_mapping.py)
-- [前端样式](../frontend/src/index.css)、[路由](../frontend/src/App.tsx)、[显示订阅](../frontend/src/stores/frameSelectors.ts)
+- [后端启动入口](../../backend/app.py)、[配置服务](../../backend/core/config.py)、[遥操作映射](../../backend/services/teleop_mapping.py)
+- [前端样式](../../frontend/src/index.css)、[路由](../../frontend/src/App.tsx)、[显示订阅](../../frontend/src/stores/frameSelectors.ts)
