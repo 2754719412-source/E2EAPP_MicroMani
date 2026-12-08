@@ -60,7 +60,7 @@ python -m pytest backend/tests/test_data_contract.py backend/tests/test_dataset_
 
 上传完整性检查覆盖 30 个 CMake 本地路径、117 个 HAL 引号 include、254 个 Python 本地 import、430 个前端相对引用；相关文件均在允许上传集合。待提交差异的 `git diff --cached --check` 已通过。允许上传文本的有界凭据模式检查未发现明显真实秘密；识别到的 token 字符串为 mock 测试占位值。这不是全历史秘密审计。
 
-`.specify/integrations/codex.manifest.json` 的 9 个 `speckit-*` 技能目标在原本地工程就不存在；此缺口不是本次过滤造成，也不影响应用构建。上传该元数据不表示这些技能已经安装。
+2026-09-18 上传的 Spec Kit 清单列出了 9 个 `speckit-*` 技能目标，当时原本地工程就缺少这些技能。该缺口早于本次过滤，也不影响应用构建。
 
 ## 回退与未验证范围
 

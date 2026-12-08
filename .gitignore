@@ -38,7 +38,6 @@ __MACOSX/
 !.agents/skills/micromani-frontend/
 !.agents/skills/micromani-backend/
 !.agents/skills/micromani-hal/
-.agents/skills/speckit-git-*/
 
 # C++ build output
 hal/build/
