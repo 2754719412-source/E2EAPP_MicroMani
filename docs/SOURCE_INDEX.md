@@ -4,7 +4,7 @@
 
 “定位符号”供编辑器符号面板或全文搜索使用，不是函数执行顺序；没有声明符号的入口脚本直接从顶部读参数和流程。
 
-## 01 入口与界面（32 个文件）
+## 01 入口与界面（28 个文件）
 
 | 文件 | 职责 / 阅读重点 | 定位符号 |
 | --- | --- | --- |
@@ -12,16 +12,12 @@
 | [frontend/src/components/ActionCompareModal.tsx](../frontend/src/components/ActionCompareModal.tsx) | 在确认操作前对比参数或状态的前后变化，显示各项差异与风险提示。 | `ActionCompareItem`、`ActionCompareModalProps`、`toneIcon`、`toneType`、`CompareColumn` |
 | [frontend/src/components/AppLayout.tsx](../frontend/src/components/AppLayout.tsx) | 组织导航、页面内容和全局状态区域，提供所有页面共用的布局。 | `TopStatus`、`AppLayout` |
 | [frontend/src/components/CameraPreview.tsx](../frontend/src/components/CameraPreview.tsx) | 显示 MJPEG 相机流，处理加载、错误占位和手动刷新。 | `CameraPreviewProps`、`CameraPreview` |
-| [frontend/src/components/Charts.tsx](../frontend/src/components/Charts.tsx) | 使用 ECharts 绘制历史遥测数据；输入来自状态仓库的采样历史。 | `HistoryProps`、`JointChart`、`AxisGroupChart`、`ForceChart`、`QueueChart` |
+| [frontend/src/components/Charts.tsx](../frontend/src/components/Charts.tsx) | 使用 Canvas 绘制历史遥测数据；输入来自状态仓库的采样历史。 | `HistoryProps`、`JointChart`、`AxisGroupChart`、`ForceChart`、`QueueChart` |
 | [frontend/src/components/GlobalEmergencyStopButton.tsx](../frontend/src/components/GlobalEmergencyStopButton.tsx) | 提供全局急停交互并调用状态仓库中的急停操作。 | `GlobalEmergencyStopButton` |
 | [frontend/src/components/LogPanel.tsx](../frontend/src/components/LogPanel.tsx) | 按通道、级别和搜索词筛选日志，并使用虚拟列表控制渲染开销。 | `formatLogTime`、`matchesSearch`、`LogPanel` |
 | [frontend/src/components/MetricPill.tsx](../frontend/src/components/MetricPill.tsx) | 以紧凑标签展示单项指标及其颜色状态。 | `MetricPillProps`、`MetricPill` |
 | [frontend/src/components/SafetyOverlay.tsx](../frontend/src/components/SafetyOverlay.tsx) | 显示安全锁定覆盖层，并提供安全确认相关交互。 | `SafetyOverlay` |
 | [frontend/src/components/StatusBar.tsx](../frontend/src/components/StatusBar.tsx) | 显示连接、进程及遥测相关的全局状态摘要。 | `StatusBar` |
-| [frontend/src/components/dashboard/ArmOverviewPanel.tsx](../frontend/src/components/dashboard/ArmOverviewPanel.tsx) | 汇总单侧机械臂的相机、力、夹爪和诊断状态。 | `diagnosticState`、`cameraByKey`、`forceMagnitude`、`formatGripperPosition`、`ArmOverviewPanel` |
-| [frontend/src/components/dashboard/ModuleStatusGrid.tsx](../frontend/src/components/dashboard/ModuleStatusGrid.tsx) | 将各模块运行状态组织为概览网格。 | `ModuleStatus`、`ModuleStatusGrid` |
-| [frontend/src/components/dashboard/PlatformOverview.tsx](../frontend/src/components/dashboard/PlatformOverview.tsx) | 汇总平台进程、相机及相关模块状态。 | `processState`、`cameraByKey`、`PlatformOverview` |
-| [frontend/src/components/dashboard/ReadinessSummary.tsx](../frontend/src/components/dashboard/ReadinessSummary.tsx) | 把诊断结果汇总为准备程度与状态提示。 | `scoreStatus`、`ReadinessSummary` |
 | [frontend/src/components/record/CameraPanel.tsx](../frontend/src/components/record/CameraPanel.tsx) | 组织录制页面的全局与双腕相机区域，复用相机预览组件。 | `CameraSlotProps`、`CameraSlot`、`CameraPanel` |
 | [frontend/src/components/record/EpisodeControlPanel.tsx](../frontend/src/components/record/EpisodeControlPanel.tsx) | 提供录制会话、episode 保存/丢弃及复位流程的主要操作入口。 | `EpisodeControlPanelProps`、`EpisodeControlPanel` |
 | [frontend/src/components/record/EpisodeHistoryCard.tsx](../frontend/src/components/record/EpisodeHistoryCard.tsx) | 合并后端历史与本次会话记录，去重后按时间展示近期 episode。 | `RecentEpisode`、`episodeIndex`、`backendStatus`、`EpisodeHistoryCard` |
@@ -263,7 +259,7 @@
 | [frontend/tsconfig.json](../frontend/tsconfig.json)、[tsconfig.app.json](../frontend/tsconfig.app.json)、[tsconfig.node.json](../frontend/tsconfig.node.json) | TypeScript 项目引用与浏览器/构建配置。 |
 | [mypy.ini](../mypy.ini) | 仓库级 Python 类型检查配置。 |
 | [HKVL 帧样本](../hal/tests/fixtures/hkvl_active_v1_frames.hex) | 力协议测试用十六进制数据，不是可执行代码。 |
-| [frontend/public](../frontend/public)、[frontend/src/assets](../frontend/src/assets) | 图标与图片资源。 |
+| [frontend/public](../frontend/public) | 浏览器静态资源；当前仅 `favicon.svg` 被 `index.html` 引用。 |
 | [docs/archive/ui-redesign](archive/ui-redesign) | 前端界面优化的设计说明与修改记录。 |
 | [.gitignore](../.gitignore)、[frontend/.gitignore](../frontend/.gitignore) | 本地环境、日志、二进制和生成产物的 Git 忽略规则。 |
 | [AGENTS.md](../AGENTS.md)、[CLAUDE.md](../CLAUDE.md) | 项目协作约定与 Claude Code 导入入口。 |
