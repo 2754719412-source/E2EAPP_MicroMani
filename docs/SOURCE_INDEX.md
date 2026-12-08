@@ -267,7 +267,7 @@
 | [frontend/output/ui-redesign](../frontend/output/ui-redesign) | 前端界面优化的设计说明与修改记录。 |
 | [.specify](../.specify) | 规格工作流、模板和扩展脚本，保留工具自身说明。 |
 | [.gitignore](../.gitignore)、[frontend/.gitignore](../frontend/.gitignore) | 本地环境、日志、二进制和生成产物的 Git 忽略规则。 |
-| [AGENTS.md](../AGENTS.md)、[claude.md](../claude.md) | 项目协作约定；本次保留原有本地语言要求。 |
+| [AGENTS.md](../AGENTS.md)、[CLAUDE.md](../CLAUDE.md) | 项目协作约定与 Claude Code 导入入口。 |
 | [backend/vendor/jodell/README.md](../backend/vendor/jodell/README.md) | Jodell SDK 安装位置说明。 |
 | [docs/superpowers](superpowers) | 历史设计和实施计划，可辅助理解原因；不能代替当前实现。 |
 | [CONTROL_TELEOP_REFERENCE_VERIFIED.md](../CONTROL_TELEOP_REFERENCE_VERIFIED.md) | 控制/遥操作参考核对记录。 |
