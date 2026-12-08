@@ -31,7 +31,7 @@
 | 遥操作 | Omega.7 主手、夹爪 |
 | 视觉 | PICO、三路相机 |
 
-源码入口：[全局样式](../../../frontend/src/index.css)、[轻量 UI](../../../frontend/src/components/ui.tsx)、[设置壳层](../../../frontend/src/views/SettingsView.tsx)、[导航](../../../frontend/src/components/AppLayout.tsx)、[录制派生](../../../frontend/src/recordDisplay.ts)、[PreCheck](../../../frontend/src/components/record/PreCheckModal.tsx)。
+源码入口：[全局样式](../../../frontend/src/index.css)、[轻量 UI](../../../frontend/src/components/ui.tsx)、[设置壳层](../../../frontend/src/views/SettingsView.tsx)、[导航](../../../frontend/src/components/AppLayout.tsx)、[录制派生（历史源码）](https://github.com/2754719412-source/E2EAPP_MicroMani/blob/acc93a0f518524b69c752260c96497cb6c7307f4/frontend/src/recordDisplay.ts)、[PreCheck](../../../frontend/src/components/record/PreCheckModal.tsx)。
 
 ## 二、轻量化与订阅优化：实际改善在哪里
 

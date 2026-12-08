@@ -1,6 +1,6 @@
 # 完整源码索引
 
-对应同步提交 `6d898c9`。共 274 个自有源码、测试和脚本文件，均已添加中文文件头导航。阶段定义与调用链见 [阅读指南](CODE_READING_GUIDE.md)。
+本索引收录 274 个源码、测试和脚本文件。阶段定义与调用链见[代码阅读指南](CODE_READING_GUIDE.md)，各层职责与学习路线见[平台架构与全栈知识学习框架](平台架构与全栈知识学习框架.md)。
 
 “定位符号”供编辑器符号面板或全文搜索使用，不是函数执行顺序；没有声明符号的入口脚本直接从顶部读参数和流程。
 
@@ -29,7 +29,7 @@
 | [frontend/src/components/record/SafetyMonitorCard.tsx](../frontend/src/components/record/SafetyMonitorCard.tsx) | 展示双侧力与危险度，辅助观察录制时的安全状态。 | `DangerBarProps`、`DangerBar`、`ForceValueSummaryProps`、`ForceValueSummary`、`forceDanger` |
 | [frontend/src/components/ControlLeaseStatus.tsx](../frontend/src/components/ControlLeaseStatus.tsx) | 展示控制租约状态及恢复入口；租约未确认时明确提示而非显示正常值。 | `ControlLeaseStatus`、`lease`、`safetyLatched` |
 | [frontend/src/components/ModuleErrorBoundary.tsx](../frontend/src/components/ModuleErrorBoundary.tsx) | 模块级 React 异常边界，隔离单个模块的渲染失败。 | `ModuleErrorBoundary` |
-| [frontend/src/components/RouteErrorBoundary.tsx](../frontend/src/components/RouteErrorBoundary.tsx) | 路由级异常隔离与恢复界面。 | `RouteErrorBoundary`、`store` |
+| [frontend/src/components/RouteErrorBoundary.tsx](../frontend/src/components/RouteErrorBoundary.tsx) | 路由级异常隔离与恢复界面。 | `RouteErrorBoundary`、`ControlStateNote` |
 | [frontend/src/components/ui.tsx](../frontend/src/components/ui.tsx) | 壳层与高频页使用的轻量控件，避免首屏依赖 antd。 | `UiButton`、`UiTag`、`UiSpace`、`UiText` |
 | [frontend/src/index.css](../frontend/src/index.css) | 应用全局样式与响应式布局；按页面和组件选择器定位，后部规则可能覆盖前部同名规则。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/src/main.tsx](../frontend/src/main.tsx) | 挂载 React 应用并安装页面退出时的运行资源释放监听。 | 从文件顶部的参数、配置或入口流程开始 |
@@ -72,7 +72,7 @@
 | [frontend/src/gripperDisplay.ts](../frontend/src/gripperDisplay.ts) | 拆分夹爪「请求启停 / 命令进度 / 反馈健康」三套展示语义，禁止把反馈正常写成已使能。 | `gripperRequestedEnabled`、`gripperFeedbackHealth`、`gripperCommandProgressLabel` |
 | [frontend/src/hooks/useGripperDisplay.ts](../frontend/src/hooks/useGripperDisplay.ts) | 从共享状态组合夹爪显示数据的 Hook。 | `useGripperDisplay`、`requestedEnabled`、`command` |
 | [frontend/src/hooks/useMotionEnable.ts](../frontend/src/hooks/useMotionEnable.ts) | 运动使能操作的 Hook 与状态反馈。 | `useMotionEnable`、`command`、`deviceState` |
-| [frontend/src/stores/controlLease.ts](../frontend/src/stores/controlLease.ts) | 控制会话、挑战应答、到期与撤销状态；执行侧租约由后端独立维护。 | `ControlLeaseState`、`challengeTimeoutMs`、`executionLeaseTimeoutMs` |
+| [frontend/src/stores/controlLease.ts](../frontend/src/stores/controlLease.ts) | 控制会话、挑战应答、到期与撤销状态；执行侧租约由后端独立维护。 | `ControlLeaseState`、`controlLeaseBlockReason`、`createControlLeaseSession` |
 | [frontend/src/stores/frameSelectors.ts](../frontend/src/stores/frameSelectors.ts) | 从遥测状态选择局部字段并控制订阅范围。 | `numberArrayEqual`、`boolArrayEqual`、`shallowEqualRecord` |
 | [frontend/src/stores/motionCommands.ts](../frontend/src/stores/motionCommands.ts) | 使能/断使能请求、遥测确认与命令状态协调。 | `MotionCommandPhase`、`MotionCommandState`、`MotionCommands` |
 | [frontend/src/stores/telemetryIngress.ts](../frontend/src/stores/telemetryIngress.ts) | 网络遥测与日志进入状态前的结构校验。 | `isWireRecord`、`parseTelemetryFrame`、`wireFrameIsLatched` |
@@ -205,7 +205,7 @@
 | [backend/tests/test_camera_format.py](../backend/tests/test_camera_format.py) | 回归验证：相机驱动与 worker 设置 YUYV 格式及采集尺寸的顺序。 | `test_camera_driver_requests_yuyv_fourcc_before_capture_dimensions`、`test_camera_worker_requests_yuyv_fourcc_before_capture_dimensions` |
 | [backend/tests/test_command_diagnostic_logging.py](../backend/tests/test_command_diagnostic_logging.py) | 回归验证：手动命令、工作原点操作与诊断日志，以及原点切换时的遥操作停止。 | `FakeSettings`、`FakeTelemetry`、`FakeHal`、`RecordingHal`、`DisabledMotionHal` |
 | [backend/tests/test_control_stop_races.py](../backend/tests/test_control_stop_races.py) | 回归验证：急停、恢复和异步返回之间的竞争条件。 | `test_policy_stop_invalidates_action_already_removed_from_queue`、`test_policy_rejects_actions_queued_during_emergency_before_later_restart` |
-| [backend/tests/test_control_watchdog.py](../backend/tests/test_control_watchdog.py) | 回归验证：浏览器心跳、HAL 租约与明确恢复。 | `test_ack_readiness_requires_confirmed_current_session_and_rejects_trip_before_hal_expiry`、`test_late_response_cannot_revive_browser_before_monitor_checks_timeout` |
+| [backend/tests/test_control_watchdog.py](../backend/tests/test_control_watchdog.py) | 回归验证：浏览器心跳、HAL 租约与明确恢复。 | `test_ack_readiness_requires_confirmed_current_session_and_rejects_trip_before_hal_expiry`、`test_late_successful_renewal_cannot_reactivate_disconnected_session` |
 | [backend/tests/test_dataset_recorder.py](../backend/tests/test_dataset_recorder.py) | 回归验证：按时间戳组帧、脉冲缓存、原点快照、episode 写入及录制回滚。 | `hal_motion_fixture`、`omega_state_fixture`、`source_sample_fixture`、`force_source_fixture`、`camera_source_fixture` |
 | [backend/tests/test_dds_blocking_isolation.py](../backend/tests/test_dds_blocking_isolation.py) | 回归验证：阻塞 DLL 隔离、有界容量与停止续租。 | `test_blocked_command_capacity_does_not_queue_or_block_emergency_and_lease`、`test_emergency_transport_failure_stops_lease_renewal` |
 | [backend/tests/test_diagnostic_logging.py](../backend/tests/test_diagnostic_logging.py) | 回归验证：结构化事件、限频、会话日志保存、清理和配置变更记录。 | `test_event_log_formats_stable_key_value_message`、`test_event_log_uses_generated_operation_id`、`test_rate_limited_event_keeps_first_and_suppresses_repeat`、`test_log_service_persists_each_entry_to_session_file`、`test_log_service_prunes_old_session_files` |
@@ -239,42 +239,42 @@
 | [backend/tests/test_teleop_mapping.py](../backend/tests/test_teleop_mapping.py) | 回归验证：原生遥操作启停、来源共享、原点门控、并发切换及失败回滚。 | `FakeHal`、`FakeSettings`、`GuardedSettings`、`FailingNativeStopHal`、`StatusTimeoutHal` |
 | [backend/tests/test_units.py](../backend/tests/test_units.py) | 回归验证：脉冲到微米/角度的换算，以及运行标定值的使用。 | `test_rotation_ui_uses_degrees_not_millidegrees`、`test_translation_ui_uses_micrometers`、`test_motion_pulse_per_unit_uses_runtime_kinematics_config` |
 | [frontend/src/App.test.tsx](../frontend/src/App.test.tsx) | 集成验证页面、遥测合并、硬件配置、手动控制和录制交互，使用后端替身。 | 从文件顶部的参数、配置或入口流程开始 |
-| [frontend/src/DatasetView.lazy.test.tsx](../frontend/src/DatasetView.lazy.test.tsx) | 验证数据集列表先取元数据，选择 episode 后再加载详情样本。 | `ok` |
+| [frontend/src/DatasetView.lazy.test.tsx](../frontend/src/DatasetView.lazy.test.tsx) | 验证数据集列表先取元数据，选择 episode 后再加载详情样本。 | 用例「loads episode samples from the detail endpoint after listing metadata」 |
 | [frontend/src/api.controlRecovery.test.ts](../frontend/src/api.controlRecovery.test.ts) | 验证请求超时结束等待但不撤销控制会话；两个页面的回原点请求在共享 API 边界互斥。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/src/api.lifecycle.test.ts](../frontend/src/api.lifecycle.test.ts) | 验证页面隐藏时只发送一次运行资源释放请求。 | 从文件顶部的参数、配置或入口流程开始 |
-| [frontend/src/components/AppLayout.errors.test.tsx](../frontend/src/components/AppLayout.errors.test.tsx) | 验证业务页错误隔离，以及急停状态显示自身失败时仍保留直接急停按钮。 | `ok` |
-| [frontend/src/components/AppLayout.mode.test.tsx](../frontend/src/components/AppLayout.mode.test.tsx) | 验证工作模式分段与按 URL 推导选中项。 | `ok` |
-| [frontend/src/components/AppLayout.safety.test.tsx](../frontend/src/components/AppLayout.safety.test.tsx) | 验证顶部与底部全局安全状态，以及 HAL 失联时安全值不可用。 | `ok` |
+| [frontend/src/components/AppLayout.errors.test.tsx](../frontend/src/components/AppLayout.errors.test.tsx) | 验证业务页错误隔离，以及急停状态显示自身失败时仍保留直接急停按钮。 | 用例「急停状态显示自身失败时仍保留直接急停按钮」 |
+| [frontend/src/components/AppLayout.mode.test.tsx](../frontend/src/components/AppLayout.mode.test.tsx) | 验证工作模式分段与按 URL 推导选中项。 | 用例「按 URL 推导选中项：record / auto / settings#manual」 |
+| [frontend/src/components/AppLayout.safety.test.tsx](../frontend/src/components/AppLayout.safety.test.tsx) | 验证顶部与底部全局安全状态，以及 HAL 失联时安全值不可用。 | 用例「HAL 失联时安全值不可用」 |
 | [frontend/src/components/CameraPreview.test.tsx](../frontend/src/components/CameraPreview.test.tsx) | 验证 MJPEG 流选择、重载、待定状态与错误后的手动刷新。 | 从文件顶部的参数、配置或入口流程开始 |
-| [frontend/src/components/ControlLeaseStatus.test.tsx](../frontend/src/components/ControlLeaseStatus.test.tsx) | 验证租约未确认时明确提示且不显示正常数值，租约确认后仍要求显式解除硬件锁定。 | `ok` |
-| [frontend/src/components/record/EpisodeControlPanel.safety.test.tsx](../frontend/src/components/record/EpisodeControlPanel.safety.test.tsx) | 验证急停后保留中断片段的保存入口，不投影成空闲会话。 | `ok` |
+| [frontend/src/components/ControlLeaseStatus.test.tsx](../frontend/src/components/ControlLeaseStatus.test.tsx) | 验证租约未确认时明确提示且不显示正常数值，租约确认后仍要求显式解除硬件锁定。 | 用例「真实模式租约未确认时明确提示，Safety 不显示绿色正常数值」 |
+| [frontend/src/components/record/EpisodeControlPanel.safety.test.tsx](../frontend/src/components/record/EpisodeControlPanel.safety.test.tsx) | 验证急停后保留中断片段的保存入口，不投影成空闲会话。 | 用例「急停后保留中断片段的保存入口，不投影成空闲会话」 |
 | [frontend/src/components/record/EpisodeHistoryCard.test.tsx](../frontend/src/components/record/EpisodeHistoryCard.test.tsx) | 验证后端历史倒序、实时记录去重优先级与请求失败回退。 | `episode`、`dataset` |
-| [frontend/src/components/record/PreCheckModal.reasons.test.tsx](../frontend/src/components/record/PreCheckModal.reasons.test.tsx) | 验证硬件连接未通过时列出具体原因与使能入口。 | `ok` |
+| [frontend/src/components/record/PreCheckModal.reasons.test.tsx](../frontend/src/components/record/PreCheckModal.reasons.test.tsx) | 验证硬件连接未通过时列出具体原因与使能入口。 | 用例「硬件连接未通过时列出具体原因」 |
 | [frontend/src/components/record/PreCheckModal.test.tsx](../frontend/src/components/record/PreCheckModal.test.tsx) | 验证录制前主手连接、必需原点侧和相机警告的判定。 | `makeReadyForRecordPrecheck` |
 | [frontend/src/data.test.ts](../frontend/src/data.test.ts) | 验证前端运动标定、主手重力及 HKVL 默认值与项目约定一致。 | 从文件顶部的参数、配置或入口流程开始 |
-| [frontend/src/gripperDisplay.test.ts](../frontend/src/gripperDisplay.test.ts) | 验证夹爪展示语义拆分，请求启停来自配置而不依赖反馈。 | `ok` |
+| [frontend/src/gripperDisplay.test.ts](../frontend/src/gripperDisplay.test.ts) | 验证夹爪展示语义拆分，请求启停来自配置而不依赖反馈。 | 用例「Modbus 当前反馈独立于上一条命令结果」 |
 | [frontend/src/hardwareStatus.test.ts](../frontend/src/hardwareStatus.test.ts) | 验证硬件状态投影、过期遥测降级与夹爪真实反馈条件。 | `liveLink`、`healthyFrame` |
 | [frontend/src/main.test.tsx](../frontend/src/main.test.tsx) | 验证 React 启动时安装页面退出的资源释放监听。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/src/manualMotionLimits.test.ts](../frontend/src/manualMotionLimits.test.ts) | 验证手动平移/旋转步长与脉冲约束及 HAL 上限一致。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/src/manualSpeed.test.ts](../frontend/src/manualSpeed.test.ts) | 验证粗、中、细速度倍率与最大速度限幅。 | 从文件顶部的参数、配置或入口流程开始 |
-| [frontend/src/stores/controlLease.test.ts](../frontend/src/stores/controlLease.test.ts) | 验证主线程安全挑战与执行侧租约；未确认的真实连接拒绝控制，仅显式 mock 不要求租约。 | `ok` |
-| [frontend/src/stores/frameSelectors.live.test.tsx](../frontend/src/stores/frameSelectors.live.test.tsx) | 验证只有时钟偏差或相机名称变化时，轻量订阅仍更新预览告警和标签。 | `ok` |
-| [frontend/src/stores/frameSelectors.test.ts](../frontend/src/stores/frameSelectors.test.ts) | 验证 frame 切片相等性与数组内容比较。 | `ok` |
-| [frontend/src/stores/motionCommands.test.ts](../frontend/src/stores/motionCommands.test.ts) | 验证运动使能命令与设备反馈，API 成功只进入等待反馈而不改变设备态。 | `ok` |
-| [frontend/src/stores/telemetry.controlLease.test.ts](../frontend/src/stores/telemetry.controlLease.test.ts) | 验证观察页不续租、切换路由后重连保持只读，以及控制权冲突后不自动重试抢占。 | `ok` |
-| [frontend/src/stores/telemetry.gripper.test.ts](../frontend/src/stores/telemetry.gripper.test.ts) | 验证真实夹爪请求的异步归属与失败回滚边界。 | `ok` |
-| [frontend/src/stores/telemetry.ingress.test.ts](../frontend/src/stores/telemetry.ingress.test.ts) | 验证共享遥测入口的故障隔离与连接构造失败降级。 | `ok` |
-| [frontend/src/stores/telemetry.safety.test.ts](../frontend/src/stores/telemetry.safety.test.ts) | 验证真实 HTTP 分支的急停保护及显示订阅异常不阻止急停请求。 | `ok` |
+| [frontend/src/stores/controlLease.test.ts](../frontend/src/stores/controlLease.test.ts) | 验证主线程安全挑战与执行侧租约；未确认的真实连接拒绝控制，仅显式 mock 不要求租约。 | 用例「首次连接仍需后端执行侧确认」 |
+| [frontend/src/stores/frameSelectors.live.test.tsx](../frontend/src/stores/frameSelectors.live.test.tsx) | 验证只有时钟偏差或相机名称变化时，轻量订阅仍更新预览告警和标签。 | 用例「只有时钟偏差或相机名称变化时，轻量订阅仍更新预览告警和标签」 |
+| [frontend/src/stores/frameSelectors.test.ts](../frontend/src/stores/frameSelectors.test.ts) | 验证 frame 切片相等性与数组内容比较。 | 用例「数组比较：内容相同视为相等」 |
+| [frontend/src/stores/motionCommands.test.ts](../frontend/src/stores/motionCommands.test.ts) | 验证运动使能命令与设备反馈，API 成功只进入等待反馈而不改变设备态。 | 用例「初始 idle；API 成功只进入等待反馈，不改变设备态」 |
+| [frontend/src/stores/telemetry.controlLease.test.ts](../frontend/src/stores/telemetry.controlLease.test.ts) | 验证观察页不续租、切换路由后重连保持只读，以及控制权冲突后不自动重试抢占。 | 用例「观察页不续租，切换路由后重连仍保持只读」 |
+| [frontend/src/stores/telemetry.gripper.test.ts](../frontend/src/stores/telemetry.gripper.test.ts) | 验证真实夹爪请求的异步归属与失败回滚边界。 | 用例「旧启停命令失败不能回滚后续命令保留的请求使能标志」 |
+| [frontend/src/stores/telemetry.ingress.test.ts](../frontend/src/stores/telemetry.ingress.test.ts) | 验证共享遥测入口的故障隔离与连接构造失败降级。 | 用例「连接构造失败只降级连接，不使应用启动抛错」 |
+| [frontend/src/stores/telemetry.safety.test.ts](../frontend/src/stores/telemetry.safety.test.ts) | 验证真实 HTTP 分支的急停保护及显示订阅异常不阻止急停请求。 | 用例「显示订阅异常不能阻止急停网络请求」 |
 | [frontend/src/stores/telemetry.test.ts](../frontend/src/stores/telemetry.test.ts) | 验证配置默认值迁移、相机绑定和候选 HAL 二进制诊断提示。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/src/test/setup.ts](../frontend/src/test/setup.ts) | 安装 DOM 测试断言和浏览器 API 替身，并统一测试环境清理。 | `ResizeObserverMock` |
-| [frontend/src/utils/controlFaults.test.ts](../frontend/src/utils/controlFaults.test.ts) | 验证脚本错误与未处理拒绝撤销控制，卸载后监听对称释放。 | `ok` |
-| [frontend/src/views/DatasetView.lifecycle.test.tsx](../frontend/src/views/DatasetView.lifecycle.test.tsx) | 验证真实数据集页面请求结果归属，删除同名 episode 不误伤其他数据。 | `ok` |
-| [frontend/src/views/ApiEntrySafety.test.tsx](../frontend/src/views/ApiEntrySafety.test.tsx) | 验证页面直接控制入口的安全门禁，排队期间急停后旧成功响应不能续发动作。 | `ok` |
-| [frontend/src/views/SettingsView.gripper.test.tsx](../frontend/src/views/SettingsView.gripper.test.tsx) | 验证夹爪三套展示语义与请求启停、命令进度、反馈健康的分开展示。 | `ok` |
-| [frontend/src/views/SettingsView.motion.test.tsx](../frontend/src/views/SettingsView.motion.test.tsx) | 验证运动使能共享入口与租约未确认时的拒绝路径。 | `ok` |
-| [frontend/src/views/SettingsView.regressions.test.tsx](../frontend/src/views/SettingsView.regressions.test.tsx) | 验证设置迁移回归与力源默认显示、切换后保留选择。 | `ok` |
-| [frontend/src/views/TaskPages.lifecycle.test.tsx](../frontend/src/views/TaskPages.lifecycle.test.tsx) | 验证任务页面异步请求与卸载生命周期，失败显示可重试错误且不产生未处理拒绝。 | `ok` |
-| [frontend/src/views/settings/GripperCards.safety.test.tsx](../frontend/src/views/settings/GripperCards.safety.test.tsx) | 验证夹爪保护状态仍允许断使能。 | `ok` |
+| [frontend/src/utils/controlFaults.test.ts](../frontend/src/utils/controlFaults.test.ts) | 验证脚本错误与未处理拒绝撤销控制，卸载后监听对称释放。 | 用例「只放行不携带脚本异常的两种完整 ResizeObserver 通知」 |
+| [frontend/src/views/DatasetView.lifecycle.test.tsx](../frontend/src/views/DatasetView.lifecycle.test.tsx) | 验证真实数据集页面请求结果归属，删除同名 episode 不误伤其他数据。 | 用例「删除 A 的同名 episode 不隐藏 B 的数据」 |
+| [frontend/src/views/ApiEntrySafety.test.tsx](../frontend/src/views/ApiEntrySafety.test.tsx) | 验证页面直接控制入口的安全门禁，排队期间急停后旧成功响应不能续发动作。 | 用例「排队期间急停，即使后来解除门闩也不能由旧成功响应续发动作」 |
+| [frontend/src/views/SettingsView.gripper.test.tsx](../frontend/src/views/SettingsView.gripper.test.tsx) | 验证夹爪三套展示语义与请求启停、命令进度、反馈健康的分开展示。 | 用例「请求启停、命令进度、反馈健康分开展示」 |
+| [frontend/src/views/SettingsView.motion.test.tsx](../frontend/src/views/SettingsView.motion.test.tsx) | 验证运动使能共享入口与租约未确认时的拒绝路径。 | 用例「硬件反馈未确认时两处展示提示，状态未知时不显示伪确认」 |
+| [frontend/src/views/SettingsView.regressions.test.tsx](../frontend/src/views/SettingsView.regressions.test.tsx) | 验证设置迁移回归与力源默认显示、切换后保留选择。 | 用例「遥测断开后不再显示旧的物理状态，恢复后区分未知、在线和离线」 |
+| [frontend/src/views/TaskPages.lifecycle.test.tsx](../frontend/src/views/TaskPages.lifecycle.test.tsx) | 验证任务页面异步请求与卸载生命周期，失败显示可重试错误且不产生未处理拒绝。 | 用例「初始网络失败显示可重试错误，不产生未处理拒绝」 |
+| [frontend/src/views/settings/GripperCards.safety.test.tsx](../frontend/src/views/settings/GripperCards.safety.test.tsx) | 验证夹爪保护状态仍允许断使能。 | 用例「保护状态仍允许断使能」 |
 | [hal/tests/ControlLeaseTests.cpp](../hal/tests/ControlLeaseTests.cpp) | C++ 测试：执行租约期限、序号及失效路径。 | `testInitiallyClosed`、`testExpiryBeforeLateHeartbeat`、`testPollAndNoRepeatedTrip` |
 | [hal/tests/EmergencyStopTests.cpp](../hal/tests/EmergencyStopTests.cpp) | C++ 测试：急停、确认、并发代际与恢复。 | `testStopEpoch`、`testMotionAcknowledgementEpoch`、`testRejectedMotionAcknowledgementKeepsForceLatch` |
 | [hal/tests/ForceCoreTests.cpp](../hal/tests/ForceCoreTests.cpp) | 验证 HKVL 帧解析、力安全锁存、柔顺修正及力运行时的边界行为。 | `main` |
@@ -331,6 +331,7 @@
 | [mypy.ini](../mypy.ini) | 仓库级 Python 类型检查配置。 |
 | [HKVL 帧样本](../hal/tests/fixtures/hkvl_active_v1_frames.hex) | 力协议测试用十六进制数据，不是可执行代码。 |
 | [frontend/public](../frontend/public) | 浏览器静态资源；当前仅 `favicon.svg` 被 `index.html` 引用。 |
+| [首页与设置页后端测试计划](archive/HOME_SETTINGS_TEST_PLAN.md) | 首页与设置页的接口、遥测和硬件默认值验收范围。 |
 | [docs/archive/ui-redesign](archive/ui-redesign) | 前端界面优化的设计说明与修改记录。 |
 | [.gitignore](../.gitignore)、[frontend/.gitignore](../frontend/.gitignore) | 本地环境、日志、二进制和生成产物的 Git 忽略规则。 |
 | [AGENTS.md](../AGENTS.md)、[CLAUDE.md](../CLAUDE.md) | 项目协作约定与 Claude Code 导入入口。 |
