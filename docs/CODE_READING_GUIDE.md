@@ -123,7 +123,7 @@ npm --prefix frontend test
 ## 6. 哪些文件先不展开
 
 - `frontend/node_modules/`、Python 虚拟环境、`hal/vendor/` 是安装依赖；不做逐文件注释。
-- 根目录 `app-main-DKFfP-X-.js` 是构建压缩产物，应回到 `frontend/src/` 阅读源码。
+- 前端页面和状态逻辑见 [frontend/src/](../frontend/src/)。
 - JSON 配置、锁文件、图片、二进制及 `hal/tests/fixtures/` 数据不插入注释，避免改变格式；作用见完整索引的补充表。
 - `.specify/` 是规格工作流和扩展脚本，不参与运行时业务；保留原有说明。
 - `codex-provider-sync/`、`paper/`、根目录 `output/` 为本地未跟踪内容，未纳入本次项目源码注释。其他工作树也未批量修改。

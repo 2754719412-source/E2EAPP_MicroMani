@@ -217,7 +217,7 @@
 | [frontend/src/test/setup.ts](../frontend/src/test/setup.ts) | 安装 DOM 测试断言和浏览器 API 替身，并统一测试环境清理。 | `ResizeObserverMock` |
 | [hal/tests/ForceCoreTests.cpp](../hal/tests/ForceCoreTests.cpp) | 验证 HKVL 帧解析、力安全锁存、柔顺修正及力运行时的边界行为。 | `main` |
 
-## 08 启动、部署与工具（30 个文件）
+## 08 启动、部署与工具（29 个文件）
 
 | 文件 | 职责 / 阅读重点 | 定位符号 |
 | --- | --- | --- |
@@ -226,7 +226,6 @@
 | [backend/native/build_fastdds_transport.cmd](../backend/native/build_fastdds_transport.cmd) | 调用本机 C++ 工具链构建 Python 使用的 Fast-DDS 传输 DLL。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/eslint.config.js](../frontend/eslint.config.js) | 配置 TypeScript、React Hooks 与热更新相关的静态检查规则。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/index.html](../frontend/index.html) | 浏览器 HTML 入口；提供 React 挂载节点并加载 src/main.tsx。 | 从文件顶部的参数、配置或入口流程开始 |
-| [frontend/output/camera-debug/inspect-record.mjs](../frontend/output/camera-debug/inspect-record.mjs) | 保留的录制页面浏览器诊断脚本；用于调查相机预览，非应用启动入口。 | 从文件顶部的参数、配置或入口流程开始 |
 | [frontend/scripts/serve-dist.mjs](../frontend/scripts/serve-dist.mjs) | 用本地 HTTP 服务提供构建后的 dist 文件，并处理前端路由回退。 | `safePath`、`sendFile` |
 | [frontend/scripts/visual-check.mjs](../frontend/scripts/visual-check.mjs) | 启动预览并用 Playwright 检查页面与截图；用于人工界面核对。 | `wait`、`waitForServer` |
 | [frontend/vite.config.ts](../frontend/vite.config.ts) | 配置 Vite 构建分包、开发端口和 Vitest 的 jsdom 测试环境。 | 从文件顶部的参数、配置或入口流程开始 |
@@ -265,8 +264,7 @@
 | [mypy.ini](../mypy.ini) | 仓库级 Python 类型检查配置。 |
 | [HKVL 帧样本](../hal/tests/fixtures/hkvl_active_v1_frames.hex) | 力协议测试用十六进制数据，不是可执行代码。 |
 | [frontend/public](../frontend/public)、[frontend/src/assets](../frontend/src/assets) | 图标与图片资源。 |
-| [frontend/output](../frontend/output) | 历史截图与调试产物；其中 inspect-record.mjs 已在上表单独说明。 |
-| [app-main-DKFfP-X-.js](../app-main-DKFfP-X-.js) | 压缩构建产物，阅读对应 frontend/src 源码。 |
+| [frontend/output/ui-redesign](../frontend/output/ui-redesign) | 前端界面优化的设计说明与修改记录。 |
 | [.specify](../.specify) | 规格工作流、模板和扩展脚本，保留工具自身说明。 |
 | [.gitignore](../.gitignore)、[frontend/.gitignore](../frontend/.gitignore) | 本地环境、日志、二进制和生成产物的 Git 忽略规则。 |
 | [AGENTS.md](../AGENTS.md)、[claude.md](../claude.md) | 项目协作约定；本次保留原有本地语言要求。 |
